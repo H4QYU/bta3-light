@@ -1,181 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html dir="rtl" lang="ar">
-    <head>
-        <meta charset="utf-8"/>
-        <meta content="width=device-width, initial-scale=1" name="viewport"/>
-        <meta content="#161216" name="theme-color"/>
-        <title>بتاع أنمي لايت | ذاكرة الملخصات</title>
-        <link href="assets/logo.png" rel="icon" type="image/png"/>
-        <link href="style.css" rel="stylesheet"/>
-        <script defer src="js/data.js"></script>
-        <script defer src="js/icons.js"></script>
-        <script defer src="js/app.js"></script>
-    </head>
-    <body>
-        <!-- شريط التنقل والشعار -->
-        <header class="header">
-            <div class="shell header-inner">
-                <a aria-label="بتاع أنمي لايت - الرئيسية" class="brand" href="#home"><span class="brand-mark"><img alt="Bta3 Anime Light" src="assets/logo.png"/></span><span class="brand-text"><strong>بتاع أنمي<span class="accent">.</span></strong><small>BTA3 ANIME <b>LIGHT</b></small></span></a>
-                <nav aria-label="التنقل الرئيسي" class="nav"><a class="active" data-page="home" href="#home">الرئيسية</a>
-                <a data-page="library" href="#library">المكتبة</a>
-                <a data-page="missing" href="#missing">المفقودات</a>
-                <a data-page="about" href="#about">عن المشروع</a></nav>
-                <div class="header-actions"><button aria-label="البحث" class="icon-btn search-toggle" title="البحث"><i data-icon="search"></i></button>
-                <button aria-label="المفضلة" class="icon-btn favorites-toggle" title="المفضلة"><i data-icon="heart"></i></button>
-                <button class="btn primary login-toggle"><i data-icon="user"></i><span>تسجيل الدخول</span></button>
-                <button aria-expanded="false" aria-label="القائمة" class="icon-btn menu-toggle"><i data-icon="menu"></i></button></div>
-            </div>
-        </header>
-        <main class="shell" id="home">
-            <!-- واجهة البداية: الصورة والعنوان والأزرار -->
-            <section aria-label="مقدمة" class="hero">
-                <div aria-hidden="true" class="hero-art"><img alt="" data-art="1" id="hero-image" referrerpolicy="no-referrer" src="https://images3.alphacoders.com/814/814957.jpg"/></div>
-                <div class="hero-content">
-                    <span class="eyebrow"><span class="live-dot"></span> أرشيف المعجبين | BTA3 ANIME LIGHT</span>
-                    <h1>رجعنا لذكريات<br/><span>بتاع أنمي.</span></h1>
-                    <p>مكتبة لمحبي الملخصات القديمة. استكشف الأنميات، احفظ المفضلة وساهم في استعادة ما فقدناه.</p>
-                    <div class="hero-actions"><a class="btn primary large" href="#library"><i data-icon="play"></i> تصفح المكتبة</a>
-                    <button class="btn secondary large contribute-toggle"><i data-icon="plus"></i> ساهم في الأرشيف</button></div>
-                </div>
-                <span class="hero-index">アニメ / THE ARCHIVE</span>
-            </section>
-            <!-- الإحصائيات -->
-            <section aria-label="إحصائيات العرض" class="stats">
-                <div><span><strong id="stat-count">06</strong><small>ملخصات تجريبية</small></span></div>
-                <div><span><strong>04</strong><small>تصنيفات متنوعة</small></span></div>
-                <div><span><strong>03</strong><small>طلبات استعادة نموذجية</small></span></div>
-                <div><span><strong class="stat-word">مجتمعي</strong><small>أرشيف من المعجبين</small></span></div>
-            </section>
-            <!-- مكتبة الفيديوهات والبحث والتصنيفات -->
-            <section class="section library" id="library">
-                <div class="section-head">
-                    <div><span class="kicker">THE COLLECTION</span><h2>مكتبة الملخصات<span class="accent">.</span></h2><p>ابحث عن أنميك المفضل واستكشف الأرشيف.</p></div>
-                    <button class="btn subtle" id="reset-filters"><i data-icon="refresh"></i> إعادة ضبط</button>
-                </div>
-                <div class="toolbar">
-                    <div aria-label="التصنيفات" class="filters" id="filters"></div>
-                    <div class="search-field"><i data-icon="search"></i><input aria-label="البحث عن أنمي" id="search" placeholder="ابحث عن أنمي..." type="search"/><kbd>/</kbd></div>
-                    <select aria-label="ترتيب الملخصات" id="sort"><option value="latest">الأحدث إضافة</option><option value="oldest">الأقدم إضافة</option><option value="name">حسب الاسم</option></select>
-                </div>
-                <div class="result-line"><span aria-live="polite" id="result-count"></span><button class="text-btn" id="show-favorites"><i data-icon="heart"></i> المفضلة فقط</button></div>
-                <div class="video-grid" id="video-grid"></div>
-                <div class="empty" hidden="" id="empty"><i data-icon="search"></i><h3>لا توجد نتائج</h3><p>جرب البحث باسم آخر أو تغيير التصنيف.</p></div>
-            </section>
-            <!-- الفيديوهات المفقودة -->
-            <section class="section missing" id="missing">
-                <div class="section-head">
-                    <div><span class="kicker">LOST &amp; FOUND</span><h2>نبحث عنها معا<span class="accent">.</span></h2><p>طلبات استعادة نموذجية للملخصات المفقودة.</p></div>
-                    <button class="btn secondary contribute-toggle"><i data-icon="upload"></i> إرسال مساهمة</button>
-                </div>
-                <div class="missing-list" id="missing-list"></div>
-            </section>
-            <!-- عن المشروع -->
-            <section class="section community" id="about">
-                <div class="community-icon"><img alt="" src="assets/logo.png"/></div>
-                <div><span class="kicker">BUILT BY FANS</span><h2>الذكريات لا تختفي.</h2><p>تصور مستقل لمشروع أرشيف المعجبين. هذه الواجهة التجريبية ليست الموقع الرسمي ولا تحتوي على فيديوهات حقيقية.</p></div>
-                <a class="btn secondary" href="https://www.youtube.com/@bta3anime_light" rel="noopener noreferrer" target="_blank"><i data-icon="external"></i> قناة المشروع</a>
-            </section>
-        </main>
-        <!-- أسفل الصفحة -->
-        <footer class="footer">
-            <div class="shell footer-inner">
-                <div><strong>بتاع أنمي <span class="accent">لايت</span></strong><p>تصميم تجريبي مستقل · ليس موقعا رسميا.</p></div>
-                <div class="footer-links"><button class="text-btn policy-toggle">الخصوصية</button>
-                <button class="text-btn policy-toggle">حقوق المحتوى</button>
-                <a href="#home">العودة للأعلى <i data-icon="arrowup"></i></a></div>
-                <small>© <span id="year"></span> BTA3 LIGHT CONCEPT</small>
-            </div>
-        </footer>
-        <!-- النافذة المشتركة لتسجيل الدخول والتفاصيل -->
-        <dialog aria-labelledby="modal-title" id="modal">
-            <div class="modal-inner">
-                <button aria-label="إغلاق" class="icon-btn close-modal"><i data-icon="x"></i></button>
-                <div id="modal-content"></div>
-            </div>
-        </dialog>
-        <div aria-live="polite" class="toast" id="toast" role="status"></div>
-        <!-- قوالب HTML: عدل شكل البطاقة والنوافذ هنا. يكرر JavaScript البطاقة لكل فيديو. -->
-        <template id="video-template">
-            <article class="video-card">
-                <button class="thumb">
-<img alt="" data-art="" loading="lazy" referrerpolicy="no-referrer"/>
-<span class="quality"></span>
-<span class="duration"></span>
-<span class="thumb-play"><i data-icon="play"></i></span>
-</button>
-                <div class="card-body">
-                    <div class="card-meta"><span class="category"></span><span>·</span><span>معاينة التصميم</span></div>
-                    <button class="card-title"></button>
-                    <div class="card-bottom">
-<span><i data-icon="calendar"></i><bdi></bdi></span>
-<button class="fav-btn"><i data-icon="heart"></i></button>
-</div>
-                </div>
-            </article>
-        </template>
-        <template id="missing-template">
-            <article class="missing-row">
-                <span class="missing-number"></span>
-                <div class="missing-text"><strong></strong><small>طلب تجريبي · بانتظار المساهمة</small></div>
-                <button class="btn subtle contribute-toggle"><i data-icon="plus"></i> ساهم</button>
-            </article>
-        </template>
-        <template id="login-template">
-            <div class="modal-mark"><i data-icon="lock"></i></div>
-            <h2 id="modal-title">أهلا بعودتك</h2>
-            <p>سجل دخولك إلى نسخة العرض.</p>
-            <form class="modal-form" id="auth-form">
-                <label>البريد الإلكتروني التجريبي<input autocomplete="off" name="email" placeholder="demo@example.com" required="" type="email"/></label>
-                <label>كلمة مرور تجريبية<input autocomplete="off" minlength="6" name="password" placeholder="6 أحرف على الأقل" required="" type="password"/></label>
-                <button class="btn primary" type="submit"><i data-icon="user"></i> تسجيل الدخول التجريبي</button>
-            </form>
-            <p class="modal-switch">ليس لديك حساب؟ <button id="auth-switch">إنشاء حساب</button></p>
-            <p class="demo-note">هذه محاكاة فقط، لا تستخدم بياناتك الحقيقية. لا ترسل البيانات ولا تحفظ كلمة المرور أو البريد.</p>
-        </template>
-        <template id="signup-template">
-            <div class="modal-mark"><i data-icon="lock"></i></div>
-            <h2 id="modal-title">انضم إلى الأرشيف</h2>
-            <p>أنشئ حساب معاينة لاستكشاف الواجهة.</p>
-            <form class="modal-form" id="auth-form">
-                <label>الاسم<input autocomplete="off" maxlength="24" name="name" placeholder="اسمك" required=""/></label>
-                <label>البريد الإلكتروني التجريبي<input autocomplete="off" name="email" placeholder="demo@example.com" required="" type="email"/></label>
-                <label>كلمة مرور تجريبية<input autocomplete="off" minlength="6" name="password" placeholder="6 أحرف على الأقل" required="" type="password"/></label>
-                <button class="btn primary" type="submit"><i data-icon="plus"></i> إنشاء حساب تجريبي</button>
-            </form>
-            <p class="modal-switch">لديك حساب؟ <button id="auth-switch">تسجيل الدخول</button></p>
-            <p class="demo-note">هذه محاكاة فقط، لا تستخدم بياناتك الحقيقية. لا ترسل البيانات ولا تحفظ كلمة المرور أو البريد.</p>
-        </template>
-        <template id="profile-template">
-            <div class="modal-mark"><i data-icon="user"></i></div>
-            <h2 id="modal-title">مرحبا، <span id="profile-name"></span></h2>
-            <p>حساب معاينة محلي على هذا الجهاز.</p>
-            <div class="modal-form"><button class="btn secondary" id="logout"><i data-icon="logout"></i> تسجيل الخروج</button></div>
-        </template>
-        <template id="detail-template">
-            <div class="modal-mark"><i data-icon="film"></i></div>
-            <h2 id="modal-title"></h2>
-            <p id="detail-info"></p>
-            <img alt="" class="preview-art" data-art="" referrerpolicy="no-referrer"/>
-            <p id="detail-description"></p>
-            <p class="demo-note">صفحة عرض تجريبية فقط. لم تتم إضافة ملف فيديو أو بيانات أرشيف فعلية.</p>
-            <div class="modal-form"><button class="btn secondary" id="detail-fav"><i data-icon="heart"></i><span></span></button></div>
-        </template>
-        <template id="contribution-template">
-            <div class="modal-mark"><i data-icon="upload"></i></div>
-            <h2 id="modal-title">ساهم في الأرشيف</h2>
-            <p>نموذج لتجربة واجهة إرسال المعلومات حول الملخصات.</p>
-            <form class="modal-form" id="contribution-form">
-                <label>اسم الملخص<input maxlength="120" name="title" required=""/></label>
-                <label>رابط المصدر (اختياري)<input name="url" placeholder="https://example.com" type="url"/></label>
-                <label>ملاحظات<textarea maxlength="1000" name="note" placeholder="معلومات عن النسخة المتوفرة..."></textarea></label>
-                <button class="btn primary" type="submit"><i data-icon="check"></i> حفظ مسودة تجريبية</button>
-            </form>
-            <p class="demo-note">لا ترسل هذه البيانات إلى أي جهة؛ تحفظ المسودة محليا في المتصفح فقط.</p>
-        </template>
-        <template id="policy-template">
-            <div class="modal-mark"><i data-icon="shield"></i></div>
-            <h2 id="modal-title">الخصوصية وحقوق المحتوى</h2>
-            <p>واجهة عرض مستقلة بلا خادم أو تتبع. المفضلة واسم المعاينة والمسودة تحفظ محليا. الخطوط الخارجية اختيارية. لا توجد ملفات فيديو أو ادعاء ملكية للمشروع الأصلي.</p>
-        </template>
-    </body>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#161216" name="theme-color" />
+    <title>بتاع أنمي لايت | ذاكرة الملخصات</title>
+    <link href="assets/logo.png" rel="icon" type="image/png" />
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/icons.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <!-- شريط التنقل والشعار -->
+    <header class="header">
+      <div class="shell header-inner">
+        <a aria-label="بتاع أنمي لايت - الرئيسية" class="brand" href="#home"
+          ><span class="brand-mark"
+            ><img alt="Bta3 Anime Light" src="assets/logo.png" /></span
+          ><span class="brand-text"
+            ><strong>بتاع أنمي<span class="accent">.</span></strong
+            ><small>BTA3 ANIME <b>LIGHT</b></small></span
+          ></a
+        >
+        <nav aria-label="التنقل الرئيسي" class="nav">
+          <a class="active" data-page="home" href="#home">الرئيسية</a>
+          <a data-page="library" href="#library">المكتبة</a>
+          <a data-page="missing" href="#missing">المفقودات</a>
+          <a data-page="about" href="#about">عن المشروع</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            aria-label="البحث"
+            class="icon-btn search-toggle"
+            title="البحث"
+          >
+            <i data-icon="search"></i>
+          </button>
+          <button
+            aria-label="المفضلة"
+            class="icon-btn favorites-toggle"
+            title="المفضلة"
+          >
+            <i data-icon="heart"></i>
+          </button>
+          <button class="btn primary login-toggle">
+            <i data-icon="user"></i><span>تسجيل الدخول</span>
+          </button>
+          <button
+            aria-expanded="false"
+            aria-label="القائمة"
+            class="icon-btn menu-toggle"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell" id="home">
+      <!-- واجهة البداية: الصورة والعنوان والأزرار -->
+      <section aria-label="مقدمة" class="hero">
+        <div aria-hidden="true" class="hero-art">
+          <img
+            alt=""
+            data-art="1"
+            id="hero-image"
+            referrerpolicy="no-referrer"
+            src="https://images3.alphacoders.com/814/814957.jpg"
+          />
+        </div>
+        <div class="hero-content">
+          <span class="eyebrow"
+            ><span class="live-dot"></span> أرشيف المعجبين | BTA3 ANIME
+            LIGHT</span
+          >
+          <h1>رجعنا لذكريات<br /><span>بتاع أنمي.</span></h1>
+          <p>
+            مكتبة لمحبي الملخصات القديمة. استكشف الأنميات، احفظ المفضلة وساهم في
+            استعادة ما فقدناه.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary large" href="#library"
+              ><i data-icon="play"></i> تصفح المكتبة</a
+            >
+            <button class="btn secondary large contribute-toggle">
+              <i data-icon="plus"></i> ساهم في الأرشيف
+            </button>
+          </div>
+        </div>
+        <span class="hero-index">アニメ / THE ARCHIVE</span>
+      </section>
+      <!-- الإحصائيات -->
+      <section aria-label="إحصائيات العرض" class="stats">
+        <div>
+          <span
+            ><strong id="stat-count">06</strong
+            ><small>ملخصات تجريبية</small></span
+          >
+        </div>
+        <div>
+          <span><strong>04</strong><small>تصنيفات متنوعة</small></span>
+        </div>
+        <div>
+          <span><strong>03</strong><small>طلبات استعادة نموذجية</small></span>
+        </div>
+        <div>
+          <span
+            ><strong class="stat-word">مجتمعي</strong
+            ><small>أرشيف من المعجبين</small></span
+          >
+        </div>
+      </section>
+      <!-- مكتبة الفيديوهات والبحث والتصنيفات -->
+      <section class="section library" id="library">
+        <div class="section-head">
+          <div>
+            <span class="kicker">THE COLLECTION</span>
+            <h2>مكتبة الملخصات<span class="accent">.</span></h2>
+            <p>ابحث عن أنميك المفضل واستكشف الأرشيف.</p>
+          </div>
+          <button class="btn subtle" id="reset-filters">
+            <i data-icon="refresh"></i> إعادة ضبط
+          </button>
+        </div>
+        <div class="toolbar">
+          <div aria-label="التصنيفات" class="filters" id="filters"></div>
+          <div class="search-field">
+            <i data-icon="search"></i
+            ><input
+              aria-label="البحث عن أنمي"
+              id="search"
+              placeholder="ابحث عن أنمي..."
+              type="search"
+            /><kbd>/</kbd>
+          </div>
+          <select aria-label="ترتيب الملخصات" id="sort">
+            <option value="latest">الأحدث إضافة</option>
+            <option value="oldest">الأقدم إضافة</option>
+            <option value="name">حسب الاسم</option>
+          </select>
+        </div>
+        <div class="result-line">
+          <span aria-live="polite" id="result-count"></span
+          ><button class="text-btn" id="show-favorites">
+            <i data-icon="heart"></i> المفضلة فقط
+          </button>
+        </div>
+        <div class="video-grid" id="video-grid"></div>
+        <div class="empty" hidden="" id="empty">
+          <i data-icon="search"></i>
+          <h3>لا توجد نتائج</h3>
+          <p>جرب البحث باسم آخر أو تغيير التصنيف.</p>
+        </div>
+      </section>
+      <!-- الفيديوهات المفقودة -->
+      <section class="section missing" id="missing">
+        <div class="section-head">
+          <div>
+            <span class="kicker">LOST &amp; FOUND</span>
+            <h2>نبحث عنها معا<span class="accent">.</span></h2>
+            <p>طلبات استعادة نموذجية للملخصات المفقودة.</p>
+          </div>
+          <button class="btn secondary contribute-toggle">
+            <i data-icon="upload"></i> إرسال مساهمة
+          </button>
+        </div>
+        <div class="missing-list" id="missing-list"></div>
+      </section>
+      <!-- عن المشروع -->
+      <section class="section community" id="about">
+        <div class="community-icon"><img alt="" src="assets/logo.png" /></div>
+        <div>
+          <span class="kicker">BUILT BY FANS</span>
+          <h2>الذكريات لا تختفي.</h2>
+          <p>
+            تصور مستقل لمشروع أرشيف المعجبين. هذه الواجهة التجريبية ليست الموقع
+            الرسمي ولا تحتوي على فيديوهات حقيقية.
+          </p>
+        </div>
+        <a
+          class="btn secondary"
+          href="https://www.youtube.com/@bta3anime_light"
+          rel="noopener noreferrer"
+          target="_blank"
+          ><i data-icon="external"></i> قناة المشروع</a
+        >
+      </section>
+    </main>
+    <!-- أسفل الصفحة -->
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div>
+          <strong>بتاع أنمي <span class="accent">لايت</span></strong>
+          <p>تصميم تجريبي مستقل · ليس موقعا رسميا.</p>
+        </div>
+        <div class="footer-links">
+          <button class="text-btn policy-toggle">الخصوصية</button>
+          <button class="text-btn policy-toggle">حقوق المحتوى</button>
+          <a href="#home">العودة للأعلى <i data-icon="arrowup"></i></a>
+        </div>
+        <small>© <span id="year"></span> BTA3 LIGHT CONCEPT</small>
+      </div>
+    </footer>
+    <!-- النافذة المشتركة لتسجيل الدخول والتفاصيل -->
+    <dialog aria-labelledby="modal-title" id="modal">
+      <div class="modal-inner">
+        <button aria-label="إغلاق" class="icon-btn close-modal">
+          <i data-icon="x"></i>
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </dialog>
+    <div aria-live="polite" class="toast" id="toast" role="status"></div>
+    <!-- قوالب HTML: عدل شكل البطاقة والنوافذ هنا. يكرر JavaScript البطاقة لكل فيديو. -->
+    <template id="video-template">
+      <article class="video-card">
+        <button class="thumb">
+          <img alt="" data-art="" loading="lazy" referrerpolicy="no-referrer" />
+          <span class="quality"></span>
+          <span class="duration"></span>
+          <span class="thumb-play"><i data-icon="play"></i></span>
+        </button>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="category"></span><span>·</span
+            ><span>معاينة التصميم</span>
+          </div>
+          <button class="card-title"></button>
+          <div class="card-bottom">
+            <span><i data-icon="calendar"></i><bdi></bdi></span>
+            <button class="fav-btn"><i data-icon="heart"></i></button>
+          </div>
+        </div>
+      </article>
+    </template>
+    <template id="missing-template">
+      <article class="missing-row">
+        <span class="missing-number"></span>
+        <div class="missing-text">
+          <strong></strong><small>طلب تجريبي · بانتظار المساهمة</small>
+        </div>
+        <button class="btn subtle contribute-toggle">
+          <i data-icon="plus"></i> ساهم
+        </button>
+      </article>
+    </template>
+    <template id="login-template">
+      <div class="modal-mark"><i data-icon="lock"></i></div>
+      <h2 id="modal-title">أهلا بعودتك</h2>
+      <p>سجل دخولك إلى نسخة العرض.</p>
+      <form class="modal-form" id="auth-form">
+        <label
+          >البريد الإلكتروني التجريبي<input
+            autocomplete="off"
+            name="email"
+            placeholder="demo@example.com"
+            required=""
+            type="email"
+        /></label>
+        <label
+          >كلمة مرور تجريبية<input
+            autocomplete="off"
+            minlength="6"
+            name="password"
+            placeholder="6 أحرف على الأقل"
+            required=""
+            type="password"
+        /></label>
+        <button class="btn primary" type="submit">
+          <i data-icon="user"></i> تسجيل الدخول التجريبي
+        </button>
+      </form>
+      <p class="modal-switch">
+        ليس لديك حساب؟ <button id="auth-switch">إنشاء حساب</button>
+      </p>
+      <p class="demo-note">
+        هذه محاكاة فقط، لا تستخدم بياناتك الحقيقية. لا ترسل البيانات ولا تحفظ
+        كلمة المرور أو البريد.
+      </p>
+    </template>
+    <template id="signup-template">
+      <div class="modal-mark"><i data-icon="lock"></i></div>
+      <h2 id="modal-title">انضم إلى الأرشيف</h2>
+      <p>أنشئ حساب معاينة لاستكشاف الواجهة.</p>
+      <form class="modal-form" id="auth-form">
+        <label
+          >الاسم<input
+            autocomplete="off"
+            maxlength="24"
+            name="name"
+            placeholder="اسمك"
+            required=""
+        /></label>
+        <label
+          >البريد الإلكتروني التجريبي<input
+            autocomplete="off"
+            name="email"
+            placeholder="demo@example.com"
+            required=""
+            type="email"
+        /></label>
+        <label
+          >كلمة مرور تجريبية<input
+            autocomplete="off"
+            minlength="6"
+            name="password"
+            placeholder="6 أحرف على الأقل"
+            required=""
+            type="password"
+        /></label>
+        <button class="btn primary" type="submit">
+          <i data-icon="plus"></i> إنشاء حساب تجريبي
+        </button>
+      </form>
+      <p class="modal-switch">
+        لديك حساب؟ <button id="auth-switch">تسجيل الدخول</button>
+      </p>
+      <p class="demo-note">
+        هذه محاكاة فقط، لا تستخدم بياناتك الحقيقية. لا ترسل البيانات ولا تحفظ
+        كلمة المرور أو البريد.
+      </p>
+    </template>
+    <template id="profile-template">
+      <div class="modal-mark"><i data-icon="user"></i></div>
+      <h2 id="modal-title">مرحبا، <span id="profile-name"></span></h2>
+      <p>حساب معاينة محلي على هذا الجهاز.</p>
+      <div class="modal-form">
+        <button class="btn secondary" id="logout">
+          <i data-icon="logout"></i> تسجيل الخروج
+        </button>
+      </div>
+    </template>
+    <template id="detail-template">
+      <div class="modal-mark"><i data-icon="film"></i></div>
+      <h2 id="modal-title"></h2>
+      <p id="detail-info"></p>
+      <img
+        alt=""
+        class="preview-art"
+        data-art=""
+        referrerpolicy="no-referrer"
+      />
+      <p id="detail-description"></p>
+      <p class="demo-note">
+        صفحة عرض تجريبية فقط. لم تتم إضافة ملف فيديو أو بيانات أرشيف فعلية.
+      </p>
+      <div class="modal-form">
+        <button class="btn secondary" id="detail-fav">
+          <i data-icon="heart"></i><span></span>
+        </button>
+      </div>
+    </template>
+    <template id="contribution-template">
+      <div class="modal-mark"><i data-icon="upload"></i></div>
+      <h2 id="modal-title">ساهم في الأرشيف</h2>
+      <p>نموذج لتجربة واجهة إرسال المعلومات حول الملخصات.</p>
+      <form class="modal-form" id="contribution-form">
+        <label
+          >اسم الملخص<input maxlength="120" name="title" required=""
+        /></label>
+        <label
+          >رابط المصدر (اختياري)<input
+            name="url"
+            placeholder="https://example.com"
+            type="url"
+        /></label>
+        <label
+          >ملاحظات<textarea
+            maxlength="1000"
+            name="note"
+            placeholder="معلومات عن النسخة المتوفرة..."
+          ></textarea>
+        </label>
+        <button class="btn primary" type="submit">
+          <i data-icon="check"></i> حفظ مسودة تجريبية
+        </button>
+      </form>
+      <p class="demo-note">
+        لا ترسل هذه البيانات إلى أي جهة؛ تحفظ المسودة محليا في المتصفح فقط.
+      </p>
+    </template>
+    <template id="policy-template">
+      <div class="modal-mark"><i data-icon="shield"></i></div>
+      <h2 id="modal-title">الخصوصية وحقوق المحتوى</h2>
+      <p>
+        واجهة عرض مستقلة بلا خادم أو تتبع. المفضلة واسم المعاينة والمسودة تحفظ
+        محليا. الخطوط الخارجية اختيارية. لا توجد ملفات فيديو أو ادعاء ملكية
+        للمشروع الأصلي.
+      </p>
+    </template>
+  </body>
 </html>
